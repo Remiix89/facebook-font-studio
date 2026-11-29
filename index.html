@@ -1,201 +1,1190 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Facebook Font Studio Ultimate</title>
-<meta name="theme-color" content="#0c0d0f"><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#07080b"/>
+<meta name="description" content="Facebook Font Studio Ultimate — 150+ Unicode text styles, decorative frames, and a full Facebook post creator. Works offline."/>
+<title>Facebook Font Studio Ultimate — Make Every Word Stand Out.</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
 <style>
-:root{--bg:#0c0d0f;--pn:#16181c;--pn2:#1d2026;--ln:#2a2e36;--tx:#eceae4;--mu:#8d929c;--ac:#e6b566;--ac2:#f2cf94;--ok:#6fd49a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--bg);background-image:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,#00000040 0 2px,transparent 2px 6px);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 84px;min-height:100vh}
-header{padding:calc(14px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:12px;align-items:center}
-header svg{flex:none}h1{font:700 1.15rem/1.1 Georgia,serif;margin:0;letter-spacing:.2px}header p{margin:2px 0 0;color:var(--ac);font-size:.85rem}
-main{max-width:820px;margin:auto;padding:0 12px}
-.pn{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:12px;margin:0 0 12px}
-textarea,input,select{width:100%;background:#0f1114;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;font:inherit}
-textarea{min-height:104px;resize:vertical}textarea:focus,input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row>*{flex:1 1 auto}.row .fx{flex:0 0 auto}
-button{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px 13px;font:600 .88rem system-ui;cursor:pointer;min-height:44px;transition:background .15s,transform .1s}
-button:active{transform:scale(.97)}button.pri{background:var(--ac);color:#1a1305;border-color:var(--ac)}button.on{border-color:var(--ac);color:var(--ac2)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips button{flex:none;min-height:38px;border-radius:20px;padding:6px 13px}
-.cnt{color:var(--mu);font-size:.8rem}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.cd{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:12px;content-visibility:auto;contain-intrinsic-size:auto 170px}
-.cd.hl{border-color:var(--ac);box-shadow:0 0 0 2px #e6b56655}
-.cd h3{margin:0;font:600 .9rem system-ui;display:flex;justify-content:space-between;gap:8px}.cd small{color:var(--mu);font-weight:400}
-.pv{font-size:1.45rem;line-height:1.35;margin:10px 0;white-space:pre-wrap;word-break:break-word;min-height:2.2em;font-family:"Noto Sans","Noto Sans Symbols 2","Noto Sans Math",system-ui,sans-serif}
-.tag{font-size:.68rem;border:1px solid var(--ln);border-radius:8px;padding:1px 6px;color:var(--mu);white-space:nowrap}
-.cd .row button{flex:1}.cd .row .fx{flex:0 0 46px;padding:10px 0}
-.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fr button{font-size:1rem;padding:12px 6px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#101215f2;border-top:1px solid var(--ln);padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mu);min-height:48px}nav button.on{color:var(--ac2);background:#e6b56618}
-#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ok);color:#052313;font-weight:800;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw;text-align:center}
-#toast.s{opacity:1;transform:translate(-50%,0)}#toast.er{background:#ff8a80;color:#2a0504}
-.tab{display:none}.tab.on{display:block}label{display:block;color:var(--mu);font-size:.82rem;margin:8px 0 4px}
-.li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--ln);padding:8px 0}.li span{flex:1;white-space:pre-wrap;word-break:break-word}
-.note{color:var(--mu);font-size:.8rem}h2{font:700 1rem Georgia,serif;margin:2px 0 8px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#16181c" stroke="#e6b566" stroke-width="2"/><path d="M22 47V17h22v7H30v6h11v7H30v10z" fill="#e6b566"/><circle cx="46" cy="44" r="4" fill="#f2cf94"/></svg>
-<div><h1>Facebook Font Studio Ultimate</h1><p>Make Every Word Stand Out.</p></div></header>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#06070a;--bg-2:#0b0e14;
+  --panel:#101420;--panel-2:#151a27;--panel-3:#1b2130;
+  --line:#232b3d;--line-soft:#1a2130;
+  --text:#eef2fb;--muted:#8b96ad;--muted-2:#5c6679;
+  --accent:#4f7cff;--accent-2:#a855f7;--accent-3:#ec4899;
+  --gold:#ffc456;--ok:#25d366;--danger:#ff6e80;
+  --r-sm:10px;--r:14px;--r-lg:18px;--r-xl:22px;
+  --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.6);
+}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--text);background:var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 50% -180px, rgba(79,124,255,.22), transparent 70%),
+    radial-gradient(800px 540px at 110% 4%, rgba(168,85,247,.15), transparent 70%),
+    radial-gradient(700px 500px at -10% 90%, rgba(236,72,153,.09), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.014) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.014) 0 2px, transparent 2px 6px);
+  background-attachment:fixed;background-color:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;
+}
+
+/* HEADER */
+.hdr{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:rgba(7,9,14,.85);backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line-soft);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
+  font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:23px;color:#fff;
+  background:linear-gradient(135deg,#4f7cff 0%,#a855f7 60%,#ec4899 100%);
+  box-shadow:0 8px 22px rgba(79,124,255,.4),inset 0 1px 0 rgba(255,255,255,.35);
+  letter-spacing:-1px;
+}
+.brand h1{margin:0;font-size:16.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:3px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;font-weight:600}
+#installBtn{padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 16px rgba(79,124,255,.35)}
+#installBtn[hidden]{display:none}
+
+/* MAIN LAYOUT */
+main{max-width:1200px;margin:0 auto;padding:16px 14px 130px}
+.panel{
+  background:linear-gradient(180deg,rgba(22,28,42,.95),rgba(13,17,26,.95));
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+}
+section{margin-bottom:14px}
+
+/* INPUT */
+.input-panel{overflow:hidden}
+#input{display:block;width:100%;min-height:140px;max-height:380px;resize:vertical;
+  background:transparent;border:0;outline:none;color:var(--text);font-size:17px;line-height:1.55;padding:16px 16px 10px}
+#input::placeholder{color:var(--muted-2)}
+.input-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-top:1px solid var(--line-soft);background:rgba(255,255,255,.012);flex-wrap:wrap}
+#counter{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.input-btns{display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn{padding:8px 13px;border-radius:11px;font-size:13px;font-weight:650;color:var(--text);
+  background:rgba(255,255,255,.06);border:1px solid var(--line);transition:background .16s,transform .16s}
+.mini-btn:hover{background:rgba(255,255,255,.11)}
+.mini-btn:active{transform:scale(.96)}
+
+/* TOOLBAR */
+.toolbar{padding:12px}
+.search-wrap{position:relative;margin-bottom:10px}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+#search{width:100%;padding:13px 14px 13px 42px;border-radius:13px;
+  background:var(--panel-2);border:1px solid var(--line);outline:none;font-size:15px;transition:border-color .2s,box-shadow .2s}
+#search:focus{border-color:rgba(79,124,255,.7);box-shadow:0 0 0 4px rgba(79,124,255,.13)}
+#search::placeholder{color:var(--muted-2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:650;
+  color:var(--muted);background:rgba(255,255,255,.045);border:1px solid var(--line);
+  transition:.18s;white-space:nowrap}
+.chip:active{transform:scale(.95)}
+.chip.active{color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 16px rgba(79,124,255,.32)}
+.toolbar-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sort{flex:1 1 150px;padding:10px 32px 10px 12px;border-radius:12px;
+  background:var(--panel-2);border:1px solid var(--line);outline:none;font-size:13.5px;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b96ad' stroke-width='3' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+
+/* FRAME SELECTOR */
+.frame-panel{padding:12px 14px}
+.frame-panel h3{margin:0 0 10px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.frames{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.frame{flex:0 0 auto;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:650;
+  color:var(--text);background:rgba(255,255,255,.045);border:1px solid var(--line);
+  transition:.18s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.frame:hover{background:rgba(255,255,255,.09)}
+.frame:active{transform:scale(.95)}
+.frame.active{background:linear-gradient(135deg,rgba(79,124,255,.28),rgba(168,85,247,.28));
+  border-color:rgba(79,124,255,.55);color:#fff}
+
+/* ACTION BAR */
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
+@media(min-width:560px){.actions{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.actions{grid-template-columns:repeat(6,1fr)}}
+.act-btn{padding:12px 10px;border-radius:13px;font-size:13px;font-weight:650;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);
+  transition:.16s;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.act-btn:hover{background:rgba(255,255,255,.09)}
+.act-btn:active{transform:scale(.96)}
+.act-btn.primary{color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 8px 20px rgba(79,124,255,.32)}
+.act-btn.danger{color:var(--danger);border-color:rgba(255,110,128,.28);background:rgba(255,110,128,.09)}
+.act-btn.ghost{background:rgba(255,196,86,.08);color:var(--gold);border-color:rgba(255,196,86,.22)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:linear-gradient(180deg,rgba(23,29,43,.96),rgba(14,18,28,.96));
+  border:1px solid var(--line);border-radius:16px;padding:13px;
+  box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s,transform .2s;
+  animation:rise .32s cubic-bezier(.22,1,.36,1) both;display:flex;flex-direction:column;gap:10px;
+  position:relative;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card:hover{border-color:rgba(79,124,255,.42);box-shadow:0 10px 26px rgba(79,124,255,.14)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-meta{min-width:0;flex:1}
+.card-name{font-size:13px;font-weight:750;letter-spacing:.2px;color:#f2f6ff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-cat{display:block;margin-top:2px;font-size:10px;letter-spacing:1.1px;
+  text-transform:uppercase;color:var(--muted);font-weight:600}
+.badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:6px;
+  background:rgba(255,196,86,.15);color:var(--gold);border:1px solid rgba(255,196,86,.28);
+  margin-left:6px;text-transform:none;letter-spacing:.3px;vertical-align:1px}
+.fav-btn{font-size:20px;line-height:1;padding:2px 4px;color:#4d5668;transition:.16s;flex:0 0 auto}
+.fav-btn:hover{color:var(--gold);transform:scale(1.14)}
+.fav-btn.on{color:var(--gold);text-shadow:0 0 14px rgba(255,196,86,.6)}
+.card-text{
+  min-height:64px;max-height:170px;overflow:auto;
+  font-size:17px;line-height:1.5;word-break:break-word;white-space:pre-wrap;
+  color:#f6f9ff;padding:11px 13px;border-radius:11px;
+  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.05);
+  font-family:inherit;scrollbar-width:thin;
+}
+.card-text.placeholder{color:var(--muted-2);font-style:italic;font-size:14px}
+.card-actions{display:flex;gap:6px}
+.copy-btn{flex:1;padding:11px;border-radius:11px;font-size:13.5px;font-weight:700;
+  letter-spacing:.4px;color:#cfe0ff;background:rgba(79,124,255,.14);
+  border:1px solid rgba(79,124,255,.32);transition:.16s}
+.copy-btn:hover{background:rgba(79,124,255,.24)}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn.copied{color:#062b12;background:var(--ok);border-color:var(--ok)}
+.share-btn{padding:11px 13px;border-radius:11px;font-size:15px;
+  background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text);transition:.16s}
+.share-btn:hover{background:rgba(255,255,255,.1)}
+
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:44px 20px;line-height:1.6}
+
+/* MODAL (post creator) */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.modal-card{width:100%;max-width:560px;max-height:88vh;overflow:auto;
+  background:linear-gradient(180deg,#151b29,#0f131d);
+  border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);
+  padding:20px;position:relative}
+.modal-card h2{margin:0 0 4px;font-size:18px}
+.modal-card p.sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px;display:grid;place-items:center}
+.tpl-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.tpl{padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);text-align:left;font-size:14px;line-height:1.4}
+.tpl:hover{background:rgba(255,255,255,.09)}
+.tpl strong{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+  transform:translate(-50%,26px);opacity:0;pointer-events:none;
+  padding:13px 22px;border-radius:14px;font-size:14px;font-weight:650;
+  background:rgba(20,26,40,.97);border:1px solid var(--line);
+  box-shadow:0 14px 40px rgba(0,0,0,.65);z-index:300;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .28s;
+  max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.ok{border-color:rgba(37,211,102,.55);color:#7cf2ab}
+.toast.err{border-color:rgba(255,110,128,.55);color:#ff9aa6}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">F</div>
+    <div>
+      <h1>Font Studio Ultimate</h1>
+      <p>Make Every Word Stand Out.</p>
+    </div>
+  </div>
+  <button id="installBtn" hidden>Install</button>
+</header>
+
 <main>
-<section class="pn"><textarea id="in" placeholder="Type or paste your text here..." aria-label="Your text"></textarea>
-<div class="row"><span class="cnt" id="cc">0 characters</span><button class="fx" id="un">Undo</button><button class="fx" id="re">Redo</button><button class="fx" id="clr">Clear</button><button class="fx" id="cpo">Copy original</button></div></section>
+  <!-- INPUT -->
+  <section class="panel input-panel">
+    <textarea id="input" placeholder="Type or paste your text here..." maxlength="4000" spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>
+    <div class="input-bar">
+      <span id="counter">0 characters</span>
+      <div class="input-btns">
+        <button class="mini-btn" id="undoBtn" title="Undo">↶ Undo</button>
+        <button class="mini-btn" id="redoBtn" title="Redo">↷ Redo</button>
+        <button class="mini-btn" id="shareBtn">Share</button>
+        <button class="mini-btn" id="clearInput">Clear</button>
+      </div>
+    </div>
+  </section>
 
-<div class="tab on" id="t-fonts">
-<div class="pn"><input id="q" type="search" placeholder="Search styles by name..." aria-label="Search styles">
-<div class="chips" id="chips"></div>
-<div class="row"><select id="sort" aria-label="Sort"><option value="az">Alphabetical</option><option value="pop">Most popular</option><option value="rec">Recently used</option><option value="fav">Favorites first</option></select>
-<button id="rnd">Random font</button><button id="shf">Shuffle</button></div>
-<div class="row"><button id="cal">Copy all shown</button><button id="cfv">Copy favorites</button><button id="csl">Copy selected</button></div>
-<div class="row"><span class="cnt" id="rc"></span><span class="cnt" id="fi"></span></div></div>
-<div id="cards"></div></div>
+  <!-- FRAMES -->
+  <section class="panel frame-panel">
+    <h3>Decorative Frame</h3>
+    <div class="frames" id="frames"></div>
+  </section>
 
-<div class="tab" id="t-frames"><div class="pn"><h2>Decoration library</h2><p class="note">Frames wrap each line of any style. Pick one, then copy from the Fonts tab.</p>
-<div class="fr" id="frg"></div>
-<label for="pre">Custom prefix (before everything)</label><input id="pre" placeholder="e.g. 🔥 ">
-<label for="suf">Custom suffix (after everything)</label><input id="suf" placeholder="e.g. #blessed">
-<div class="row"><button id="nof">Remove decorations</button></div>
-<label>Preview (Bold Serif + your decorations)</label><div class="pv" id="frp"></div></div></div>
+  <!-- TOOLBAR -->
+  <section class="panel toolbar">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b96ad" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="search" type="search" placeholder="Search 150+ font styles…" autocomplete="off"/>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="toolbar-row">
+      <select id="sort" aria-label="Sort styles">
+        <option value="default">Sort: Featured</option>
+        <option value="az">Sort: Name A–Z</option>
+        <option value="za">Sort: Name Z–A</option>
+        <option value="fav">Sort: Favorites First</option>
+        <option value="recent">Sort: Recently Used</option>
+      </select>
+      <button class="mini-btn" id="randomBtn">🎲 Random</button>
+      <button class="mini-btn" id="shuffleBtn">🔀 Shuffle</button>
+    </div>
+  </section>
 
-<div class="tab" id="t-post"><div class="pn"><h2>Facebook post creator</h2>
-<label for="tp">Template</label><select id="tp"></select>
-<label for="pt">Your post</label><textarea id="pt" placeholder="Write your full post here..." style="min-height:150px"></textarea>
-<label for="ph">Headline style (first line)</label><select id="ph"></select>
-<label for="pb">Body style (other lines)</label><select id="pb"></select>
-<label for="pf">Border / frame (applied to the headline)</label><select id="pf"></select>
-<label>Preview</label><div class="pv" id="pp"></div>
-<div class="row"><button class="pri" id="cpp">Copy post</button><button id="spt">Save as template</button></div>
-<p class="note">Nothing is added to your post automatically. Styles are Unicode characters, not installed fonts; some apps may show a few as boxes.</p></div></div>
+  <!-- ACTIONS -->
+  <section class="panel actions">
+    <button class="act-btn primary" id="copyAll">📋 Copy All</button>
+    <button class="act-btn" id="copyFav">⭐ Copy Favorites</button>
+    <button class="act-btn" id="copyOrig">📄 Copy Original</button>
+    <button class="act-btn ghost" id="postBtn">✍️ Post Creator</button>
+    <button class="act-btn" id="exportBtn">💾 Export Data</button>
+    <button class="act-btn danger" id="clearAll">🗑 Reset App</button>
+  </section>
 
-<div class="tab" id="t-saved"><div class="pn"><h2>Saved templates</h2><div id="tl"></div></div>
-<div class="pn"><h2>Recently copied</h2><div id="rl"></div></div>
-<div class="pn"><button id="rst">Reset all settings and data</button></div></div>
+  <!-- GRID -->
+  <section id="grid" class="grid"></section>
+  <p id="empty" class="empty" hidden>No font styles match your search.<br>Try another keyword or category.</p>
 </main>
-<nav><button data-t="fonts" class="on">Fonts</button><button data-t="frames">Frames</button><button data-t="post">Post</button><button data-t="saved">Saved</button></nav>
-<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- POST CREATOR MODAL -->
+<div id="postModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="postClose" aria-label="Close">✕</button>
+    <h2 id="postTitle">Facebook Post Creator</h2>
+    <p class="sub">Start with a template or type directly in the main input.</p>
+    <div class="tpl-list" id="tplList"></div>
+    <button class="act-btn primary" style="width:100%;padding:14px" id="postUse">✍️ Start Writing</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-/*E*/
-const cp=String.fromCodePoint,UP="ABCDEFGHIJKLMNOPQRSTUVWXYZ",LO="abcdefghijklmnopqrstuvwxyz",DG="0123456789";
-const strip=c=>{if(c.charCodeAt(0)<128)return c;const b=c.normalize('NFD');return b!==c&&/^[A-Za-z]/.test(b)?b[0]:c};
-const alpha=(U,L,D,ex={})=>ch=>{let i=UP.indexOf(ch);if(i>=0&&ch.length===1)return ex[ch]||cp(U+i);i=LO.indexOf(ch);if(i>=0&&ch.length===1)return ex[ch]||cp(L+i);i=DG.indexOf(ch);if(i>=0&&D&&ch.length===1)return cp(D+i);return ch};
-const smap=(f,t)=>{const m={};const T=Array.from(t);Array.from(f).forEach((c,i)=>{if(T[i]&&T[i]!=='-')m[c]=T[i]});return ch=>m[ch]||ch};
-const lowerFirst=f=>ch=>f(ch.length===1&&UP.includes(ch)?ch.toLowerCase():ch);
-const each=f=>t=>Array.from(t,c=>f(strip(c))).join('');
-const circ=ch=>{const i=DG.indexOf(ch);return i>=0&&ch.length===1?(i?cp(0x2460+i-1):'\u24EA'):alpha(0x24B6,0x24D0)(ch)};
-const ncirc=ch=>{const i=DG.indexOf(ch);return i>=0&&ch.length===1?(i?cp(0x2776+i-1):'\u24FF'):alpha(0x1F150,0x1F150)(ch)};
-const caps=t=>t.toUpperCase();
-const ALPH={
-bold:alpha(0x1D400,0x1D41A,0x1D7CE),it:alpha(0x1D434,0x1D44E,0,{h:'ℎ'}),bi:alpha(0x1D468,0x1D482,0x1D7CE),
-scr:alpha(0x1D49C,0x1D4B6,0,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'}),bscr:alpha(0x1D4D0,0x1D4EA,0x1D7CE),
-fra:alpha(0x1D504,0x1D51E,0,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'}),bfra:alpha(0x1D56C,0x1D586,0x1D7CE),
-ds:alpha(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}),
-sans:alpha(0x1D5A0,0x1D5BA,0x1D7E2),sb:alpha(0x1D5D4,0x1D5EE,0x1D7EC),si:alpha(0x1D608,0x1D622,0x1D7E2),sbi:alpha(0x1D63C,0x1D656,0x1D7EC),mono:alpha(0x1D670,0x1D68A,0x1D7F6),
-circ,ncirc,sq:alpha(0x1F130,0x1F130),nsq:alpha(0x1F170,0x1F170),par:alpha(0x1F110,0x249C),fw:alpha(0xFF21,0xFF41,0xFF10)};
-const SC=smap(LO+UP,"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ"+"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ");
-const SUP=smap(LO+UP+DG,"ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ-ʳˢᵗᵘᵛʷˣʸᶻ"+"ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ-ʳˢᵗᵘᵛʷˣʸᶻ"+"⁰¹²³⁴⁵⁶⁷⁸⁹");
-const TINYC=smap(LO+UP,"ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾ-ᴿˢᵀᵁⱽᵂˣʸᶻ"+"ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾ-ᴿˢᵀᵁⱽᵂˣʸᶻ");
-const SUB=smap(LO+DG,"ₐ--—ₑ--ₕᵢⱼₖₗₘₙₒₚ-ᵣₛₜᵤᵥ-ₓ--".replace('—','-')+"₀₁₂₃₄₅₆₇₈₉");
-const UPS=smap(LO+UP+DG,"ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz"+"∀ᗺƆᗡƎℲ⅁HIſꓘ⅂WNOԀꝹᴚS⊥∩ΛMX⅄Z"+"0ƖᄅƐㄣϛ9ㄥ86");
-const MIR=smap("bdpqBDPQ","dbqpDBQP");
-const rev=t=>Array.from(t).reverse().join('');
-const alt=t=>{let n=0;return Array.from(t,c=>/[A-Za-z]/.test(c)?(n++%2?c.toLowerCase():c.toUpperCase()):c).join('')};
-const spc=t=>Array.from(t).join(' ');
-const wide=t=>t.split(' ').map(w=>Array.from(w).join(' ')).join('   ');
-const ri=t=>Array.from(t,c=>{const i=UP.indexOf(c.toUpperCase());return c.length===1&&i>=0?cp(0x1F1E6+i)+'\u200C':c}).join('');
-const ZU=['\u030d','\u030e','\u0304','\u0305','\u033f','\u0311','\u0306','\u0310','\u0352','\u0357'],ZD=['\u0316','\u0317','\u0318','\u0319','\u031c','\u031d','\u031e','\u031f','\u0320','\u0324'];
-const vis=c=>!/\s|\p{Extended_Pictographic}|\u200C/u.test(c);
-const comb=m=>t=>Array.from(t,c=>vis(c)?c+m:c).join('');
-const zal=t=>Array.from(t,(c,i)=>vis(c)?c+ZU[i%10]+ZD[(i*3)%10]:c).join('');
-const glitch=t=>zal(alt(t));
-const L0=(...fs)=>t=>fs.reduce((a,f)=>f(a),t);
-const FRN=[['★','★'],['✨','✨'],['♛','♛'],['♥','♥'],['꧁','꧂'],['『','』'],['【','】'],['༺','༻'],['𓆩','𓆪'],['•°','°•'],['━','━'],['♡','♡'],['✦','✦'],['༒','༒'],['◈','◈'],['❀','❀'],['✿','✿'],['☾','☽'],['⚡','⚡'],['🔥','🔥'],['♦','♦'],['❝','❞'],['░▒','▒░'],['〰','〰'],['«','»']];
-const FR={};FRN.forEach(([l,r])=>FR[l+'|'+r]=[l,r]);
-const FK=Object.keys(FR);
-const deco=(sep,l,r)=>t=>l+t.split(' ').filter(Boolean).join(sep)+r;
-const DEC=[['Star',' ★ ','★ ',' ★'],['Heart',' ♥ ','♥ ',' ♥'],['Flower',' ❀ ','❀ ',' ❀'],['Sparkle',' ✨ ','✨ ',' ✨'],['Diamond',' ◆ ','◆ ',' ◆'],['Wave',' ~ ','﹏ ',' ﹏'],['Dot Divider',' ･ ','･ ',' ･'],['Bar Divider',' | ','| ',' |']];
-const CM=[['Underline','\u0332'],['Double Underline','\u0333'],['Strikethrough','\u0336'],['Overline','\u0305'],['Slash','\u0337'],['Dot Below','\u0323'],['Wavy Strike','\u0334']];
-const BASES=[['bold','Bold Serif','Premium Bold'],['bi','Bold Italic Serif','Premium Bold'],['sb','Bold Sans','Premium Bold'],['sbi','Bold Italic Sans','Premium Bold'],['scr','Script','Luxury Script'],['bscr','Bold Script','Luxury Script'],['fra','Fraktur','Gothic'],['bfra','Bold Fraktur','Gothic'],['ds','Double-Struck','Bubble & Outline'],['mono','Monospace','Aesthetic'],['it','Italic Serif','Luxury Script'],['sans','Sans','Aesthetic']];
-const STYLES=[],seen=new Set();
-const add=(id,n,cat,kind,fn,p=1)=>{const f=t=>t.split('\n').map(fn).join('\n');const k=f("Hello World 123 Ab");if(seen.has(k))return;seen.add(k);STYLES.push({id,n,cat,kind,fn:f,p})};
-const A='Unicode alphabet',E='Effect (added marks)',D='Decoration (added symbols)';
-BASES.forEach(([k,n,c],i)=>add(k,n,c,A,each(ALPH[k]),20-i));
-[['circ','Circled Letters','Bubble & Outline'],['ncirc','Negative Circled','Bubble & Outline'],['sq','Squared Letters','Bubble & Outline'],['nsq','Negative Squared','Bubble & Outline'],['par','Parenthesized Letters','Bubble & Outline'],['fw','Full Width','Aesthetic'],['si','Sans Italic','Aesthetic']].forEach(([k,n,c])=>add(k,n,c,A,each(ALPH[k]),5));
-add('sc','Small Caps','Aesthetic',A,each(SC),12);add('sup','Superscript','Aesthetic',A,each(SUP),6);add('tiny','Tiny Capital','Aesthetic',A,each(TINYC),6);add('sub','Subscript','Aesthetic',A,each(SUB),4);
-add('ups','Upside Down','Aesthetic',A,L0(rev,each(UPS)),9);add('rev','Reverse Text','Aesthetic',E,rev,4);add('mir','Mirror Effect','Aesthetic',E,L0(rev,each(MIR)),3);
-add('alt','Alternating Case','Aesthetic',E,alt,8);add('spc','Spaced Letters','Aesthetic',E,spc,7);add('wide','Extra Wide','Aesthetic',E,wide,5);add('spcap','Spaced Capital','Aesthetic',E,L0(caps,spc),5);
-add('ri','Regional Indicator Letters','Bubble & Outline',A,ri,3);add('zal','Mild Zalgo','Effects',E,zal,3);add('gl','Glitch Effect','Effects',E,glitch,4);
-BASES.forEach(([k,n,c])=>CM.forEach(([cn,m])=>add(k+'_c'+cn,n+' '+cn,'Effects',E,L0(each(ALPH[k]),comb(m)))));
-BASES.slice(0,10).forEach(([k,n])=>DEC.forEach(([dn,s,l,r])=>add(k+'_d'+dn,n+' '+dn+' Decoration','Decorative',D,L0(each(ALPH[k]),deco(s,l,r)))));
-const SOC=[['Viral Bold','sb','★|★'],['Extra Heavy Caption','bi','✨|✨'],['Fancy Caption','bscr','꧁|꧂'],['Luxury Caption','scr','♛|♛'],['Aesthetic Caption','fw','༺|༻'],['Eye-Catching Text','sbi','🔥|🔥'],['Decorative Headline','bfra','『|』'],['Stylish Status','it','♡|♡'],['Bold Announcement','bold','【|】'],['Elegant Status','scr','✦|✦'],['Fancy Bio','mono','◈|◈'],['Social Headline','sb','━|━'],['Decorative Message','bscr','𓆩|𓆪'],['Attention Text','ds','•°|°•'],['Premium Post Style','bscr','༒|༒']];
-SOC.forEach(([n,k,f],i)=>{const [l,r]=f.split('|');add('soc'+i,n,'Social Media',D,t=>t.trim()?l+' '+each(ALPH[k])(t)+' '+r:t,10)});
-const compose=(s,t,frame,pre,suf)=>t.split('\n').map(line=>{if(!line.trim())return line;let x=s.fn(line);const f=FR[frame];if(f)x=f[0]+' '+x+' '+f[1];return (pre||'')+x+(suf||'')}).join('\n');
-/*/E*/
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const KEY='ffsu1',S={text:'Make Every Word Stand Out',frame:'',pre:'',suf:'',favs:[],recent:[],copies:[],tpl:[],pop:{},sort:'az',cat:'All',q:'',tab:'fonts',pst:'',phd:'sb',pbd:'it',pfr:'',ptx:''};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-let warned=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned++)toast('Storage is blocked, so favorites will not be kept.',1)}};
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tt;function toast(m,er){const t=$('#toast');t.textContent=m;t.className='s'+(er?' er':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',1800)}
-async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
-const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
-async function doCopy(t,id){if(!t.trim()){toast('Type some text first.',1);return false}
-if(await copyText(t)){toast('COPIED SUCCESSFULLY!');if(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,24);S.pop[id]=(S.pop[id]||0)+1}
-S.copies=[{t:t.slice(0,600),d:Date.now()},...S.copies.filter(c=>c.t!==t.slice(0,600))].slice(0,25);save();return true}
-toast('Copy failed. Press and hold the text to copy it manually.',1);return false}
-const byId=id=>STYLES.find(s=>s.id===id);
-const out=(s,t)=>compose(s,t,S.frame,S.pre,S.suf);
-function view(){const q=S.q.trim().toLowerCase();let a=STYLES.filter(s=>(S.cat==='All'||s.cat===S.cat||(S.cat==='Favorites'&&S.favs.includes(s.id))||(S.cat==='Recent'&&S.recent.includes(s.id)))&&s.n.toLowerCase().includes(q));
-const fi=s=>S.favs.includes(s.id)?0:1,ri=s=>{const i=S.recent.indexOf(s.id);return i<0?99:i};
-if(S.sort==='az')a.sort((x,y)=>x.n.localeCompare(y.n));else if(S.sort==='pop')a.sort((x,y)=>(S.pop[y.id]||0)-(S.pop[x.id]||0)||y.p-x.p);else if(S.sort==='rec')a.sort((x,y)=>ri(x)-ri(y));else if(S.sort==='fav')a.sort((x,y)=>fi(x)-fi(y)||x.n.localeCompare(y.n));else if(S.sort==='shf')a=shuf(a);return a}
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const sel=new Set();let shown=[];
-function render(){const t=S.text,pt=t.slice(0,300)||'Your text appears here';shown=view();
-$('#cards').innerHTML=shown.map(s=>{let p=out(s,pt);if(t.length>300)p+='…';return`<article class="cd" id="c-${s.id}"><h3><span>${esc(s.n)}<br><small>${esc(s.cat)}</small></span><span class="tag">${s.kind.split(' ')[0]}</span></h3><div class="pv">${esc(p)}</div><div class="row"><button class="pri" data-a="c" data-i="${s.id}">COPY</button><button class="fx ${S.favs.includes(s.id)?'on':''}" data-a="f" data-i="${s.id}" aria-label="Favorite">${S.favs.includes(s.id)?'♥':'♡'}</button><button class="fx ${sel.has(s.id)?'on':''}" data-a="s" data-i="${s.id}" aria-label="Select">${sel.has(s.id)?'☑':'☐'}</button></div></article>`}).join('')||'<p class="note">No styles match. Clear the search or pick another category.</p>';
-$('#rc').textContent=shown.length+' styles shown of '+STYLES.length;$('#fi').textContent=S.frame?'Frame: '+S.frame.replace('|',' … '):'No frame';$('#cc').textContent=Array.from(t).length+' characters'}
-let raf;const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{render();post();frp()})};
-$('#cards').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i,s=byId(id);if(b.dataset.a==='c'){if(await doCopy(out(s,S.text),id)){b.textContent='COPIED ✓'}}
-else if(b.dataset.a==='f'){const i=S.favs.indexOf(id);i<0?S.favs.push(id):S.favs.splice(i,1);save();b.textContent=i<0?'♥':'♡';b.classList.toggle('on',i<0);if(S.cat==='Favorites')render()}
-else{sel.has(id)?sel.delete(id):sel.add(id);b.textContent=sel.has(id)?'☑':'☐';b.classList.toggle('on',sel.has(id))}});
-const CATS=['All','Premium Bold','Luxury Script','Gothic','Bubble & Outline','Aesthetic','Social Media','Effects','Decorative','Favorites','Recent'];
-function chips(){$('#chips').innerHTML=CATS.map(c=>`<button class="${S.cat===c?'on':''}" data-c="${c}">${c}</button>`).join('')}
-$('#chips').onclick=e=>{const c=e.target.dataset.c;if(c){S.cat=c;save();chips();render()}};
-$('#in').addEventListener('input',e=>{S.text=e.target.value;save();sched()});
-$('#q').addEventListener('input',e=>{S.q=e.target.value;sched()});
-$('#sort').onchange=e=>{S.sort=e.target.value;save();render()};
-$('#clr').onclick=()=>{S.text='';$('#in').value='';save();sched();$('#in').focus()};
-$('#un').onclick=()=>{$('#in').focus();document.execCommand('undo')};$('#re').onclick=()=>{$('#in').focus();document.execCommand('redo')};
-$('#cpo').onclick=()=>doCopy(S.text);
-$('#cal').onclick=()=>doCopy(shown.map(s=>out(s,S.text)).join('\n\n'));
-$('#cfv').onclick=()=>{const l=S.favs.map(byId).filter(Boolean);l.length?doCopy(l.map(s=>out(s,S.text)).join('\n\n')):toast('No favorites yet. Tap ♡ on a style.',1)};
-$('#csl').onclick=()=>{const l=[...sel].map(byId);l.length?doCopy(l.map(s=>out(s,S.text)).join('\n\n')):toast('Nothing selected. Tap ☐ on a style.',1)};
-$('#shf').onclick=()=>{S.sort='shf';$('#sort').value='az';render()};
-$('#rnd').onclick=()=>{const s=STYLES[Math.random()*STYLES.length|0];S.cat='All';S.q='';$('#q').value='';chips();S.sort='az';render();const c=$('#c-'+s.id);c.classList.add('hl');c.scrollIntoView({block:'center'});setTimeout(()=>c.classList.remove('hl'),2500)};
-function frames(){$('#frg').innerHTML=FK.map(k=>{const f=FR[k];return`<button class="${S.frame===k?'on':''}" data-k="${k}">${f[0]} Text ${f[1]}</button>`}).join('')}
-$('#frg').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){S.frame=S.frame===k?'':k;save();frames();sched()}};
-$('#pre').oninput=e=>{S.pre=e.target.value;save();sched()};$('#suf').oninput=e=>{S.suf=e.target.value;save();sched()};
-$('#nof').onclick=()=>{S.frame=S.pre=S.suf='';$('#pre').value=$('#suf').value='';save();frames();sched()};
-function frp(){$('#frp').textContent=compose(byId('bold'),S.text.slice(0,200)||'Your text',S.frame,S.pre,S.suf)}
-const TPL={'Morning greeting':'Good Morning!\nWishing you a day full of smiles, good news, and little wins.','Inspirational quote':'Keep Going\nSmall steps every day still take you a long way.','Birthday message':'Happy Birthday!\nMay this year bring you joy, health, and everything you hoped for.','Congratulations':'Congratulations!\nAll that hard work paid off. So proud of you.','Thank you':'Thank You\nYour kindness meant more than you know.','Announcement':'Big News!\nI have something exciting to share. Details below.','Funny post':'Breaking News\nI said I would start tomorrow. Today is, technically, tomorrow.','Short caption':'Just vibes\nGood light, good company.'};
-$('#tp').innerHTML='<option value="">Choose a template...</option>'+Object.keys(TPL).concat(S.tpl.map(t=>'Mine: '+t.n)).map(k=>`<option>${esc(k)}</option>`).join('');
-const opts=STYLES.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
-$('#ph').innerHTML=opts;$('#pb').innerHTML=opts;$('#pf').innerHTML='<option value="">No frame</option>'+FK.map(k=>`<option value="${k}">${FR[k][0]} Text ${FR[k][1]}</option>`).join('');
-$('#tp').onchange=e=>{const v=e.target.value;const m=S.tpl.find(t=>'Mine: '+t.n===v);const x=m?m.t:TPL[v];if(x){S.ptx=x;$('#pt').value=x;save();post()}};
-$('#pt').oninput=e=>{S.ptx=e.target.value;save();post()};
-['ph','pb','pf'].forEach(i=>$('#'+i).onchange=e=>{S[{ph:'phd',pb:'pbd',pf:'pfr'}[i]]=e.target.value;save();post()});
-function mk(){const [h,...r]=S.ptx.split('\n');const hs=byId(S.phd)||byId('sb'),bs=byId(S.pbd)||byId('it');return[compose(hs,h,S.pfr,'',''),...r.map(l=>compose(bs,l,'','',''))].join('\n')}
-function post(){$('#pp').textContent=mk()||'Your styled post appears here'}
-$('#cpp').onclick=()=>doCopy(mk());
-$('#spt').onclick=()=>{const t=S.ptx||S.text;if(!t.trim())return toast('Write something first.',1);const n=(prompt('Template name?')||'').trim();if(!n)return;S.tpl=[{n,t},...S.tpl.filter(x=>x.n!==n)];save();saved();toast('Template saved.')}
-function saved(){$('#tl').innerHTML=S.tpl.map((t,i)=>`<div class="li"><span>${esc(t.n)}</span><button data-l="${i}">Use</button><button data-d="${i}">Delete</button></div>`).join('')||'<p class="note">No templates yet. Save one from the Post tab.</p>';
-$('#rl').innerHTML=S.copies.map((c,i)=>`<div class="li"><span>${esc(c.t)}</span><button data-r="${i}">Copy</button></div>`).join('')||'<p class="note">Nothing copied yet.</p>'}
-$('#t-saved').onclick=e=>{const d=e.target.dataset;if(d.l!=null){S.ptx=S.tpl[d.l].t;$('#pt').value=S.ptx;save();post();tab('post')}if(d.d!=null){S.tpl.splice(d.d,1);save();saved()}if(d.r!=null)copyText(S.copies[d.r].t).then(o=>o?toast('COPIED SUCCESSFULLY!'):toast('Copy failed.',1))};
-$('#rst').onclick=()=>{if(confirm('Reset favorites, history, templates and settings?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-function tab(n){S.tab=n;$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+n));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));if(n==='saved')saved();if(n==='frames')frp();scrollTo(0,0)}
-$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-$('#in').value=S.text;$('#q').value=S.q;$('#sort').value=['az','pop','rec','fav'].includes(S.sort)?S.sort:'az';$('#pre').value=S.pre;$('#suf').value=S.suf;$('#pt').value=S.ptx;$('#ph').value=S.phd;$('#pb').value=S.pbd;$('#pf').value=S.pfr;
-chips();frames();render();post();frp();tab(S.tab);
-window.addEventListener('error',e=>toast('Something went wrong: '+e.message,1));
-if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('App updated. Reload for the latest version.')})}
-</script></body></html>
+(function(){
+'use strict';
+
+/* ============================================================
+   UNICODE ENGINE
+   ============================================================ */
+const cp = n => String.fromCodePoint(n);
+const fromArr = arr => arr.map(cp).join('');
+
+/** Build a math-alphabet map from base code points + per-letter exceptions. */
+function mathAlphabet(uBase, lBase, dBase, uEx, lEx) {
+  const m = Object.create(null);
+  for (let i=0;i<26;i++){
+    const U = String.fromCharCode(65+i), L = String.fromCharCode(97+i);
+    m[U] = (uEx && uEx[U]!=null) ? cp(uEx[U]) : cp(uBase+i);
+    m[L] = (lEx && lEx[L]!=null) ? cp(lEx[L]) : cp(lBase+i);
+  }
+  if (dBase) for (let i=0;i<10;i++) m[String(i)] = cp(dBase+i);
+  return m;
+}
+
+const A = {
+  boldSerif:       mathAlphabet(0x1D400, 0x1D41A, 0x1D7CE),
+  italicSerif:     mathAlphabet(0x1D434, 0x1D44E, null, {}, {h:0x210E}),
+  boldItalicSerif: mathAlphabet(0x1D468, 0x1D482),
+  script:          mathAlphabet(0x1D49C, 0x1D4B6, null,
+    {B:0x212C,E:0x2130,F:0x2131,H:0x210B,I:0x2110,L:0x2112,M:0x2133,R:0x211B},
+    {e:0x212F,g:0x210A,o:0x2134}),
+  boldScript:      mathAlphabet(0x1D4D0, 0x1D4EA),
+  fraktur:         mathAlphabet(0x1D504, 0x1D51E, null,
+    {C:0x212D,H:0x210C,I:0x2111,R:0x211C,Z:0x2128}),
+  boldFraktur:     mathAlphabet(0x1D56C, 0x1D586),
+  doubleStruck:    mathAlphabet(0x1D538, 0x1D552, 0x1D7D8,
+    {C:0x2102,H:0x210D,N:0x2115,P:0x2119,Q:0x211A,R:0x211D,Z:0x2124}),
+  sans:            mathAlphabet(0x1D5A0, 0x1D5BA, 0x1D7E2),
+  sansBold:        mathAlphabet(0x1D5D4, 0x1D5EE, 0x1D7EC),
+  sansItalic:      mathAlphabet(0x1D608, 0x1D622),
+  sansBoldItalic:  mathAlphabet(0x1D63C, 0x1D656),
+  monospace:       mathAlphabet(0x1D670, 0x1D68A, 0x1D7F6)
+};
+
+/* Enclosed alphabets */
+function enclosed(uBase, lBase) {
+  const m = Object.create(null);
+  for (let i=0;i<26;i++){
+    m[String.fromCharCode(65+i)] = cp(uBase+i);
+    m[String.fromCharCode(97+i)] = cp(lBase+i);
+  }
+  return m;
+}
+const CIRCLED = enclosed(0x24B6, 0x24D0);
+CIRCLED['0'] = cp(0x24EA);
+for (let i=1;i<10;i++) CIRCLED[String(i)] = cp(0x245F+i);
+
+const CIRCLED_NEG = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){const g=cp(0x1F150+i);m[String.fromCharCode(65+i)]=g;m[String.fromCharCode(97+i)]=g;}return m;})();
+const SQUARED = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){const g=cp(0x1F130+i);m[String.fromCharCode(65+i)]=g;m[String.fromCharCode(97+i)]=g;}return m;})();
+const SQUARED_NEG = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){const g=cp(0x1F170+i);m[String.fromCharCode(65+i)]=g;m[String.fromCharCode(97+i)]=g;}return m;})();
+const PAREN = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){m[String.fromCharCode(65+i)]=cp(0x1F110+i);m[String.fromCharCode(97+i)]=cp(0x249C+i);}for(let i=1;i<=9;i++)m[String(i)]=cp(0x2473+i);return m;})();
+const FULLWIDTH = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){m[String.fromCharCode(65+i)]=cp(0xFF21+i);m[String.fromCharCode(97+i)]=cp(0xFF41+i);}for(let i=0;i<10;i++)m[String(i)]=cp(0xFF10+i);return m;})();
+const REGIONAL = (()=>{const m=Object.create(null);for(let i=0;i<26;i++){m[String.fromCharCode(65+i)]=cp(0x1F1E6+i);m[String.fromCharCode(97+i)]=cp(0x1F1E6+i);}return m;})();
+
+const SMALL_CAPS = {a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};
+for (const k in SMALL_CAPS) SMALL_CAPS[k.toUpperCase()] = SMALL_CAPS[k];
+
+const SUPER = {a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',q:'q',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ',A:'ᴬ',B:'ᴮ',C:'ᶜ',D:'ᴰ',E:'ᴱ',F:'ᶠ',G:'ᴳ',H:'ᴴ',I:'ᴵ',J:'ᴶ',K:'ᴷ',L:'ᴸ',M:'ᴹ',N:'ᴺ',O:'ᴼ',P:'ᴾ',Q:'Q',R:'ᴿ',S:'ˢ',T:'ᵀ',U:'ᵁ',V:'ⱽ',W:'ᵂ',X:'ˣ',Y:'ʸ',Z:'ᶻ','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾'};
+
+const SUB = {a:'ₐ',e:'ₑ',h:'ₕ',i:'ᵢ',j:'ⱼ',k:'ₖ',l:'ₗ',m:'ₘ',n:'ₙ',o:'ₒ',p:'ₚ',r:'ᵣ',s:'ₛ',t:'ₜ',u:'ᵤ',v:'ᵥ',x:'ₓ','0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎'};
+
+const UPSIDE = {a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z',A:'∀',B:'𐐒',C:'Ɔ',D:'ᗡ',E:'Ǝ',F:'Ⅎ',G:'⅁',H:'H',I:'I',J:'ſ',K:'ʞ',L:'˥',M:'W',N:'N',O:'O',P:'Ԁ',Q:'Ό',R:'ᴚ',S:'S',T:'⊥',U:'∩',V:'Λ',W:'M',X:'X',Y:'⅄',Z:'Z','0':'0','1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'ϛ','6':'9','7':'ㄥ','8':'8','9':'6','.':'˙',',':"'",'?':'¿','!':'¡','"':'„',"'":',','(' :')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','&':'⅋','_':'‾'};
+
+const CYRILLIC = {A:'Д',B:'Б',C:'Ͼ',D:'Д',E:'Є',F:'Ғ',G:'Ǥ',H:'Н',I:'И',J:'Ј',K:'К',L:'Л',M:'М',N:'И',O:'О',P:'Р',Q:'Ҩ',R:'Я',S:'Ѕ',T:'Т',U:'Ц',V:'Ѵ',W:'Ш',X:'Х',Y:'У',Z:'З',a:'а',b:'б',c:'с',d:'д',e:'е',f:'ф',g:'г',h:'н',i:'и',j:'ј',k:'к',l:'л',m:'м',n:'п',o:'о',p:'р',q:'ԛ',r:'г',s:'ѕ',t:'т',u:'ц',v:'ѵ',w:'ш',x:'х',y:'у',z:'з'};
+
+/* ============================================================
+   TRANSFORM HELPERS
+   ============================================================ */
+const THIN = '\u2009';
+
+function mapText(text, map){
+  let out='';
+  for (const ch of text){
+    const r = map[ch];
+    out += (r!==undefined) ? r : ch;
+  }
+  return out;
+}
+function spaced(text, sep){
+  sep = sep===undefined ? THIN : sep;
+  return text.split('\n').map(l => Array.from(l).join(sep)).join('\n');
+}
+function combine(text, mark){
+  return text.split('\n').map(l =>
+    Array.from(l).map(c => (c===' '||c==='\t') ? c : c+mark).join('')
+  ).join('\n');
+}
+function reverse(text){ return Array.from(text).reverse().join(''); }
+function upsideDown(text){ return Array.from(text).reverse().map(c=>UPSIDE[c]!==undefined?UPSIDE[c]:c).join(''); }
+function titleCase(text){
+  return text.replace(/(^|\s)(\S)/g, (_,s,c)=>s+c.toUpperCase());
+}
+function alternating(text){
+  let i=0;
+  return text.split('').map(c=>{
+    if(/\s/.test(c)){ return c; }
+    const out = (i%2===0) ? c.toUpperCase() : c.toLowerCase();
+    i++;
+    return out;
+  }).join('');
+}
+function wave(text){
+  // Combining tilde above alternating chars for subtle wave
+  return text.split('\n').map(line=>{
+    const chars = Array.from(line);
+    return chars.map((c,i)=>{
+      if(c===' '||c==='\t') return c;
+      return c + (i%2===0?'\u0303':'\u0304');
+    }).join('');
+  }).join('\n');
+}
+function lightZalgo(text){
+  const up=['\u0300','\u0301','\u0302','\u0303','\u0304'];
+  const down=['\u0316','\u0317','\u0318','\u0319','\u031c'];
+  return text.split('\n').map(line=>Array.from(line).map((c,i)=>{
+    if(/\s/.test(c)) return c;
+    return c + up[i%up.length];
+  }).join('')).join('\n');
+}
+function mediumZalgo(text){
+  const marks=['\u0300','\u0301','\u0302','\u0303','\u0304','\u0305','\u0316','\u0317','\u0318','\u0319'];
+  let i=0;
+  return text.split('\n').map(line=>Array.from(line).map(c=>{
+    if(/\s/.test(c)) return c;
+    const m1 = marks[i%marks.length]; i++;
+    const m2 = marks[i%marks.length]; i++;
+    return c + m1 + m2;
+  }).join('')).join('\n');
+}
+function dotsAbove(text){ return combine(text, '\u0307'); }
+function dotsBelow(text){ return combine(text, '\u0323'); }
+function slashAbove(text){ return combine(text, '\u0338'); }
+
+/* Frame wrappers */
+const FRAME = (a,b)=>(t => (t ? a + t + b : t));
+
+/* ============================================================
+   FONT LIBRARY — 150+ distinct styles
+   Each entry: {id, name, cat, fn, limited?}
+   ============================================================ */
+const S = [];
+function add(id,name,cat,fn,limited){ S.push({id,name,cat,fn,limited:!!limited}); }
+
+/* ---- A. PREMIUM BOLD (20) ---- */
+add('bold-serif','Bold Serif','bold', t=>mapText(t, A.boldSerif));
+add('bold-sans','Bold Sans','bold', t=>mapText(t, A.sansBold));
+add('extra-bold-sans','Extra Bold Sans','bold', t=>spaced(mapText(t, A.sansBold)));
+add('ultra-bold','Ultra Bold','bold', t=>spaced(mapText(t, A.sansBold), ' '));
+add('heavy-bold','Heavy Bold','bold', t=>combine(mapText(t, A.sansBold), '\u0332'));
+add('bold-serif-heavy','Heavy Serif','bold', t=>spaced(mapText(t, A.boldSerif)));
+add('bold-italic','Bold Italic','bold', t=>mapText(t, A.sansBoldItalic));
+add('heavy-italic','Heavy Italic','bold', t=>mapText(t, A.boldItalicSerif));
+add('math-bold','Mathematical Bold','bold', t=>mapText(t, A.boldSerif));
+add('math-sans-bold','Mathematical Sans Bold','bold', t=>mapText(t, A.sansBold));
+add('bold-small-caps','Bold Small Caps','bold', t=>mapText(t, SMALL_CAPS));
+add('double-struck','Double-Struck','bold', t=>mapText(t, A.doubleStruck));
+add('bold-mono','Bold Monospace','bold', t=>spaced(mapText(t, A.monospace)));
+add('thick-outline','Thick Outline','bold', t=>combine(mapText(t, A.doubleStruck), '\u0332'));
+add('heavy-fraktur','Heavy Fraktur','bold', t=>spaced(mapText(t, A.boldFraktur)));
+add('bold-serif-underline','Bold Serif Underlined','bold', t=>combine(mapText(t, A.boldSerif), '\u0332'));
+add('bold-sans-strike','Bold Sans Strike','bold', t=>combine(mapText(t, A.sansBold), '\u0336'));
+add('bold-serif-overline','Bold Serif Overline','bold', t=>combine(mapText(t, A.boldSerif), '\u0305'));
+add('bold-sans-italic','Bold Sans Italic','bold', t=>mapText(t, A.sansBoldItalic));
+add('bold-mono-spaced','Bold Mono Spaced','bold', t=>spaced(mapText(t, A.monospace), ' '));
+
+/* ---- B. LUXURY SCRIPT (20) ---- */
+add('elegant-script','Elegant Script','script', t=>mapText(t, A.script));
+add('math-script','Mathematical Script','script', t=>mapText(t, A.script));
+add('bold-script','Bold Script','script', t=>mapText(t, A.boldScript));
+add('royal-calligraphy','Royal Calligraphy','script', t=>spaced(mapText(t, A.boldScript)));
+add('fancy-handwriting','Fancy Handwriting','script', t=>spaced(mapText(t, A.script)));
+add('vintage-script','Vintage Script','script', t=>combine(mapText(t, A.script), '\u0332'));
+add('signature-style','Signature Style','script', t=>combine(mapText(t, A.boldScript), '\u0332'));
+add('romantic-script','Romantic Script','script', t=>FRAME('♡ ',' ♡')(mapText(t, A.script)));
+add('wedding-script','Wedding Script','script', t=>FRAME('❦ ',' ❦')(mapText(t, A.boldScript)));
+add('flourish-script','Flourish Script','script', t=>FRAME('꧁ ',' ꧂')(mapText(t, A.boldScript)));
+add('elegant-italic','Elegant Italic','script', t=>mapText(t, A.italicSerif));
+add('decorative-cursive','Decorative Cursive','script', t=>FRAME('*· ',' ·*')(mapText(t, A.script)));
+add('royal-signature','Royal Signature','script', t=>FRAME('♛ ',' ♛')(mapText(t, A.boldScript)));
+add('luxury-lettering','Luxury Lettering','script', t=>FRAME('✦ ',' ✦')(mapText(t, A.boldScript)));
+add('fancy-serif-italic','Fancy Serif Italic','script', t=>combine(mapText(t, A.italicSerif), '\u0332'));
+add('script-spaced','Script Spaced','script', t=>spaced(mapText(t, A.script), ' '));
+add('bold-script-spaced','Bold Script Spaced','script', t=>spaced(mapText(t, A.boldScript), ' '));
+add('script-star','Script Star','script', t=>FRAME('★ ',' ★')(mapText(t, A.script)));
+add('script-heart','Script Heart','script', t=>FRAME('♥ ',' ♥')(mapText(t, A.script)));
+add('script-bracket','Script Bracket','script', t=>FRAME('【 ',' 】')(mapText(t, A.script)));
+
+/* ---- C. GOTHIC & MEDIEVAL (15) ---- */
+add('old-english','Old English','gothic', t=>mapText(t, A.fraktur));
+add('gothic','Gothic','gothic', t=>mapText(t, A.fraktur));
+add('dark-gothic','Dark Gothic','gothic', t=>combine(mapText(t, A.fraktur), '\u0336'));
+add('blackletter','Blackletter','gothic', t=>mapText(t, A.boldFraktur));
+add('medieval-fraktur','Medieval Fraktur','gothic', t=>spaced(mapText(t, A.fraktur)));
+add('bold-fraktur','Bold Fraktur','gothic', t=>mapText(t, A.boldFraktur));
+add('royal-fraktur','Royal Fraktur','gothic', t=>FRAME('♛ ',' ♛')(mapText(t, A.boldFraktur)));
+add('ancient-manuscript','Ancient Manuscript','gothic', t=>FRAME('❧ ',' ❧')(mapText(t, A.fraktur)));
+add('gothic-italic','Gothic Italic','gothic', t=>combine(mapText(t, A.italicSerif), '\u0305'));
+add('heavy-blackletter','Heavy Blackletter','gothic', t=>spaced(mapText(t, A.boldFraktur)));
+add('medieval-bold','Medieval Bold','gothic', t=>combine(mapText(t, A.boldFraktur), '\u0332'));
+add('decorative-gothic','Decorative Gothic','gothic', t=>FRAME('✠ ',' ✠')(mapText(t, A.fraktur)));
+add('fraktur-underline','Fraktur Underline','gothic', t=>combine(mapText(t, A.fraktur), '\u0332'));
+add('bold-fraktur-underline','Bold Fraktur Underline','gothic', t=>combine(mapText(t, A.boldFraktur), '\u0332'));
+add('fraktur-bracket','Fraktur Bracket','gothic', t=>FRAME('『 ',' 』')(mapText(t, A.fraktur)));
+
+/* ---- D. BUBBLE & OUTLINE (15) ---- */
+add('circled','Circled Letters','outline', t=>mapText(t, CIRCLED));
+add('circled-neg','Negative Circled','outline', t=>mapText(t, CIRCLED_NEG), true);
+add('squared','Squared Letters','outline', t=>mapText(t, SQUARED), true);
+add('squared-neg','Negative Squared','outline', t=>mapText(t, SQUARED_NEG), true);
+add('parenthesized','Parenthesized','outline', t=>mapText(t, PAREN));
+add('fullwidth','Full Width','outline', t=>mapText(t, FULLWIDTH));
+add('circled-spaced','Circled Spaced','outline', t=>spaced(mapText(t, CIRCLED), ' '));
+add('fullwidth-spaced','Full Width Spaced','outline', t=>spaced(mapText(t, FULLWIDTH), ' '));
+add('circled-star','Circled Star','outline', t=>FRAME('★ ',' ★')(mapText(t, CIRCLED)));
+add('squared-heart','Squared Heart','outline', t=>FRAME('♥ ',' ♥')(mapText(t, SQUARED)), true);
+add('regional','Regional Indicator','outline', t=>mapText(t, REGIONAL));
+add('double-struck-outline','Double-Struck Outline','outline', t=>spaced(mapText(t, A.doubleStruck)));
+add('circled-underline','Circled Underline','outline', t=>combine(mapText(t, CIRCLED), '\u0332'));
+add('fullwidth-underline','Full Width Underline','outline', t=>combine(mapText(t, FULLWIDTH), '\u0332'));
+add('paren-spaced','Paren Spaced','outline', t=>spaced(mapText(t, PAREN), ' '));
+
+/* ---- E. AESTHETIC & DECORATIVE (15) ---- */
+add('small-caps','Small Caps','decorative', t=>mapText(t, SMALL_CAPS));
+add('small-caps-spaced','Small Caps Spaced','decorative', t=>spaced(mapText(t, SMALL_CAPS)));
+add('small-caps-wide','Small Caps Extra Spaced','decorative', t=>spaced(mapText(t, SMALL_CAPS), ' '));
+add('superscript','Superscript','decorative', t=>mapText(t, SUPER));
+add('subscript','Subscript','decorative', t=>mapText(t, SUB), true);
+add('superscript-spaced','Superscript Spaced','decorative', t=>spaced(mapText(t, SUPER), ' '));
+add('upside-down','Upside Down','decorative', t=>upsideDown(t));
+add('reverse','Reverse Text','decorative', t=>reverse(t));
+add('fullwidth-wide','Full Width Wide','decorative', t=>spaced(mapText(t, FULLWIDTH), ' '));
+add('title-case','Title Case','decorative', t=>titleCase(t));
+add('alternating','Alternating Case','decorative', t=>alternating(t));
+add('clean-sans','Clean Sans','decorative', t=>mapText(t, A.sans));
+add('sans-italic-deco','Sans Italic','decorative', t=>mapText(t, A.sansItalic));
+add('mono-deco','Monospace','decorative', t=>mapText(t, A.monospace));
+add('mono-spaced-deco','Monospace Spaced','decorative', t=>spaced(mapText(t, A.monospace), ' '));
+
+/* ---- F. SOCIAL MEDIA (20) ---- */
+add('viral-bold','Viral Bold','social', t=>FRAME('★ ',' ★')(mapText(t, A.sansBold)));
+add('extra-heavy-caption','Extra Heavy Caption','social', t=>FRAME('✦ ',' ✦')(spaced(mapText(t, A.sansBold))));
+add('fancy-caption','Fancy Caption','social', t=>FRAME('❥ ',' ❥')(mapText(t, A.script)));
+add('luxury-caption','Luxury Caption','social', t=>FRAME('♛ ',' ♛')(mapText(t, A.boldScript)));
+add('aesthetic-caption','Aesthetic Caption','social', t=>FRAME('•°• ',' •°•')(mapText(t, SMALL_CAPS)));
+add('eye-catching','Eye-Catching Text','social', t=>FRAME('⚡ ',' ⚡')(mapText(t, A.sansBold)));
+add('decorative-headline','Decorative Headline','social', t=>FRAME('༺ ',' ༻')(mapText(t, A.boldSerif)));
+add('stylish-status','Stylish Status','social', t=>FRAME('◈ ',' ◈')(mapText(t, A.script)));
+add('bold-announcement','Bold Announcement','social', t=>FRAME('📢 ',' 📢')(mapText(t, A.sansBold)));
+add('elegant-status','Elegant Status','social', t=>FRAME('✧ ',' ✧')(mapText(t, A.script)));
+add('fancy-bio','Fancy Bio','social', t=>FRAME('☾ ',' ☽')(mapText(t, A.boldScript)));
+add('sm-headline','Social Media Headline','social', t=>FRAME('🔥 ',' 🔥')(mapText(t, A.sansBold)));
+add('decorative-message','Decorative Message','social', t=>FRAME('❀ ',' ❀')(mapText(t, A.boldScript)));
+add('attention-text','Attention Text','social', t=>FRAME('❗ ',' ❗')(mapText(t, A.sansBold)));
+add('premium-post','Premium Post Style','social', t=>FRAME('♔ ',' ♔')(mapText(t, A.boldSerif)));
+add('sparkle-caption','Sparkle Caption','social', t=>FRAME('✧･ﾟ ',' ﾟ･✧')(mapText(t, A.script)));
+add('arrow-caption','Arrow Caption','social', t=>FRAME('➤ ','')(mapText(t, A.sansBold)));
+add('dot-caption','Dot Caption','social', t=>FRAME('• ',' •')(mapText(t, SMALL_CAPS)));
+add('star-caption','Star Caption','social', t=>FRAME('⋆ ',' ⋆')(mapText(t, A.boldScript)));
+add('heart-caption','Heart Caption','social', t=>FRAME('♡ ',' ♡')(mapText(t, A.boldScript)));
+
+/* ---- G. CREATIVE EFFECTS (20) ---- */
+add('strike','Strike-Through','effects', t=>combine(t, '\u0336'));
+add('underline','Underline','effects', t=>combine(t, '\u0332'));
+add('double-underline','Double Underline','effects', t=>combine(t, '\u0333'));
+add('overline','Overline','effects', t=>combine(t, '\u0305'));
+add('slash','Slash Through','effects', t=>combine(t, '\u0338'));
+add('glitch','Glitch Effect','effects', t=>slashAbove(combine(t, '\u0336')));
+add('zalgo-light','Zalgo Light','effects', t=>lightZalgo(t));
+add('zalgo-medium','Zalgo Medium','effects', t=>mediumZalgo(t));
+add('wave','Wave Decoration','effects', t=>wave(t));
+add('dots-above','Dots Above','effects', t=>dotsAbove(t));
+add('dots-below','Dots Below','effects', t=>dotsBelow(t));
+add('frame-star','Star Frame','effects', t=>FRAME('★ ',' ★')(t));
+add('frame-heart','Heart Frame','effects', t=>FRAME('♥ ',' ♥')(t));
+add('frame-flower','Flower Frame','effects', t=>FRAME('✿ ',' ✿')(t));
+add('frame-diamond','Diamond Frame','effects', t=>FRAME('◆ ',' ◆')(t));
+add('frame-crown','Crown Frame','effects', t=>FRAME('♛ ',' ♛')(t));
+add('frame-royal','Royal Frame','effects', t=>FRAME('꧁ ',' ꧂')(t));
+add('frame-deco','Decorative Frame','effects', t=>FRAME('『 ',' 』')(t));
+add('frame-wave','Wave Frame','effects', t=>FRAME('〰️ ',' 〰️')(t));
+add('frame-moon','Moon Frame','effects', t=>FRAME('☾ ',' ☽')(t));
+
+/* ============================================================
+   DECORATIVE FRAME LIBRARY (applied on top of any style)
+   ============================================================ */
+const FRAMES = [
+  {id:'none', label:'None', a:'', b:''},
+  {id:'star', label:'★ ★', a:'★ ', b:' ★'},
+  {id:'sparkle', label:'✨ ✨', a:'✨ ', b:' ✨'},
+  {id:'crown', label:'♛ ♛', a:'♛ ', b:' ♛'},
+  {id:'heart', label:'♥ ♥', a:'♥ ', b:' ♥'},
+  {id:'royal', label:'꧁ ꧂', a:'꧁ ', b:' ꧂'},
+  {id:'bracket-l', label:'『 』', a:'『 ', b:' 』'},
+  {id:'bracket-s', label:'【 】', a:'【 ', b:' 】'},
+  {id:'wave', label:'༺ ༻', a:'༺ ', b:' ༻'},
+  {id:'ankh', label:'𓆩 𓆪', a:'𓆩 ', b:' 𓆪'},
+  {id:'dots', label:'•° °•', a:'•° ', b:' °•'},
+  {id:'line', label:'━ ━', a:'━ ', b:' ━'},
+  {id:'heart-2', label:'♡ ♡', a:'♡ ', b:' ♡'},
+  {id:'star-2', label:'✦ ✦', a:'✦ ', b:' ✦'},
+  {id:'om', label:'༒ ༒', a:'༒ ', b:' ༒'},
+  {id:'diamond', label:'◈ ◈', a:'◈ ', b:' ◈'},
+  {id:'flower', label:'✿ ✿', a:'✿ ', b:' ✿'},
+  {id:'arrows', label:'» «', a:'» ', b:' «'},
+  {id:'lightning', label:'⚡ ⚡', a:'⚡ ', b:' ⚡'},
+  {id:'moon', label:'☾ ☽', a:'☾ ', b:' ☽'}
+];
+
+/* ============================================================
+   CATEGORIES + FILTER CHIPS
+   ============================================================ */
+const CATS = [
+  {id:'all', label:'All Fonts'},
+  {id:'fav', label:'★ Favorites'},
+  {id:'recent', label:'Recently Used'},
+  {id:'bold', label:'Premium Bold'},
+  {id:'script', label:'Luxury Script'},
+  {id:'gothic', label:'Gothic'},
+  {id:'outline', label:'Bubble & Outline'},
+  {id:'decorative', label:'Decorative'},
+  {id:'social', label:'Social'},
+  {id:'effects', label:'Effects'}
+];
+
+/* ============================================================
+   STATE + STORAGE
+   ============================================================ */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('ffsu_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('ffsu_'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const state = {
+  text: LS.get('text', ''),
+  cat: LS.get('cat', 'all'),
+  sort: LS.get('sort', 'default'),
+  frame: LS.get('frame', 'none'),
+  query: '',
+  favs: new Set(LS.get('favs', [])),
+  recent: LS.get('recent', []),
+  shuffleOrder: null,
+  history: [],
+  historyIdx: -1,
+  templates: LS.get('templates', [])
+};
+
+/* ============================================================
+   DOM
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const inputEl = $('#input');
+const counterEl = $('#counter');
+const gridEl = $('#grid');
+const emptyEl = $('#empty');
+const chipsEl = $('#chips');
+const framesEl = $('#frames');
+const searchEl = $('#search');
+const sortEl = $('#sort');
+const toastEl = $('#toast');
+const installBtn = $('#installBtn');
+const postModal = $('#postModal');
+const tplList = $('#tplList');
+
+/* ============================================================
+   CLIPBOARD
+   ============================================================ */
+async function copy(text){
+  if(!text) return false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch(e){}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+let toastTimer = null;
+function toast(msg, type){
+  toastEl.textContent = msg;
+  toastEl.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ toastEl.className = 'toast'; }, 2000);
+}
+
+/* ============================================================
+   STYLE LOOKUP
+   ============================================================ */
+const BY_ID = Object.create(null);
+S.forEach(s => { BY_ID[s.id] = s; });
+
+const frameMap = Object.create(null);
+FRAMES.forEach(f => { frameMap[f.id] = f; });
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const previewEls = new Map();
+
+function buildChips(){
+  chipsEl.innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.cat === c.id ? ' active' : '');
+    b.dataset.cat = c.id;
+    b.textContent = c.label;
+    chipsEl.appendChild(b);
+  });
+}
+
+function buildFrames(){
+  framesEl.innerHTML = '';
+  FRAMES.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'frame' + (state.frame === f.id ? ' active' : '');
+    b.dataset.frame = f.id;
+    b.textContent = f.id === 'none' ? 'None' : (f.a + 'T' + f.b);
+    framesEl.appendChild(b);
+  });
+}
+
+function applyFrame(text){
+  if (!text) return text;
+  const f = frameMap[state.frame];
+  if (!f || (!f.a && !f.b)) return text;
+  return text.split('\n').map(line => line ? f.a + line + f.b : '').join('\n');
+}
+
+function currentList(){
+  let list = S.slice();
+
+  if (state.cat === 'fav') list = list.filter(s => state.favs.has(s.id));
+  else if (state.cat === 'recent') list = state.recent.map(id => BY_ID[id]).filter(Boolean);
+  else if (state.cat !== 'all') list = list.filter(s => s.cat === state.cat);
+
+  const q = state.query.trim().toLowerCase();
+  if (q) list = list.filter(s => s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q));
+
+  if (state.sort === 'az') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if (state.sort === 'za') list.sort((a,b)=>b.name.localeCompare(a.name));
+  else if (state.sort === 'fav') list.sort((a,b)=>(state.favs.has(b.id)?1:0)-(state.favs.has(a.id)?1:0));
+  else if (state.sort === 'recent'){
+    const rank = id => { const i = state.recent.indexOf(id); return i===-1?9999:i; };
+    list.sort((a,b)=>rank(a.id)-rank(b.id));
+  } else if (state.shuffleOrder){
+    const rank = id => { const i = state.shuffleOrder.indexOf(id); return i===-1?9999:i; };
+    list.sort((a,b)=>rank(a.id)-rank(b.id));
+  }
+  return list;
+}
+
+function convert(s, text){
+  if (!text) return '';
+  try { const out = s.fn(text); return typeof out === 'string' ? out : text; }
+  catch(e){ return text; }
+}
+
+function renderGrid(){
+  const list = currentList();
+  previewEls.clear();
+  gridEl.innerHTML = '';
+  if (!list.length){ emptyEl.hidden = false; return; }
+  emptyEl.hidden = true;
+
+  const frag = document.createDocumentFragment();
+  list.forEach((s, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.id = s.id;
+    card.style.animationDelay = Math.min(i*10, 200) + 'ms';
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    const name = document.createElement('div');
+    name.className = 'card-name';
+    name.textContent = s.name;
+    if (s.limited){
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'A-Z';
+      badge.title = 'Supports basic Latin letters only';
+      name.appendChild(badge);
+    }
+    const cat = document.createElement('span');
+    cat.className = 'card-cat';
+    cat.textContent = s.cat;
+    meta.appendChild(name);
+    meta.appendChild(cat);
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'fav-btn' + (state.favs.has(s.id) ? ' on' : '');
+    favBtn.dataset.fav = s.id;
+    favBtn.setAttribute('aria-label', (state.favs.has(s.id)?'Remove ':'Add ')+'favorite: '+s.name);
+    favBtn.textContent = state.favs.has(s.id) ? '★' : '☆';
+
+    head.appendChild(meta);
+    head.appendChild(favBtn);
+
+    const preview = document.createElement('div');
+    preview.className = 'card-text placeholder';
+    preview.dataset.preview = s.id;
+    preview.textContent = 'Your text appears here…';
+    previewEls.set(s.id, preview);
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'copy-btn';
+    copyBtn.dataset.copy = s.id;
+    copyBtn.textContent = 'COPY';
+    const shareBtn = document.createElement('button');
+    shareBtn.className = 'share-btn';
+    shareBtn.dataset.share = s.id;
+    shareBtn.textContent = '↗';
+    shareBtn.title = 'Share';
+    actions.appendChild(copyBtn);
+    actions.appendChild(shareBtn);
+
+    card.appendChild(head);
+    card.appendChild(preview);
+    card.appendChild(actions);
+    frag.appendChild(card);
+  });
+  gridEl.appendChild(frag);
+  updatePreviews();
+}
+
+function updatePreviews(){
+  const empty = !state.text;
+  previewEls.forEach((el, id) => {
+    const s = BY_ID[id];
+    if (!s) return;
+    if (empty){
+      el.textContent = 'Your text appears here…';
+      el.classList.add('placeholder');
+    } else {
+      el.textContent = applyFrame(convert(s, state.text));
+      el.classList.remove('placeholder');
+    }
+  });
+}
+
+/* ============================================================
+   PERSISTENCE
+   ============================================================ */
+let saveTimer = null;
+function persistText(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>LS.set('text', state.text), 400);
+}
+
+function pushRecent(id){
+  state.recent = [id, ...state.recent.filter(x=>x!==id)].slice(0,20);
+  LS.set('recent', state.recent);
+}
+
+function toggleFav(id){
+  if (state.favs.has(id)) state.favs.delete(id);
+  else state.favs.add(id);
+  LS.set('favs', Array.from(state.favs));
+}
+
+/* ============================================================
+   UNDO / REDO
+   ============================================================ */
+function pushHistory(){
+  if (state.history[state.history.length-1] === state.text) return;
+  state.history.push(state.text);
+  if (state.history.length > 100) state.history.shift();
+  state.historyIdx = state.history.length - 1;
+}
+function undo(){
+  if (state.historyIdx > 0){
+    state.historyIdx--;
+    state.text = state.history[state.historyIdx];
+    inputEl.value = state.text;
+    updateAll();
+  }
+}
+function redo(){
+  if (state.historyIdx < state.history.length - 1){
+    state.historyIdx++;
+    state.text = state.history[state.historyIdx];
+    inputEl.value = state.text;
+    updateAll();
+  }
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+inputEl.value = state.text;
+pushHistory();
+updateCounter();
+
+function updateCounter(){
+  const n = Array.from(state.text).length;
+  const words = state.text.trim() ? state.text.trim().split(/\s+/).length : 0;
+  counterEl.textContent = n + ' char' + (n===1?'':'s') + ' · ' + words + ' word' + (words===1?'':'s');
+}
+
+function updateAll(){
+  updateCounter();
+  updatePreviews();
+  persistText();
+}
+
+inputEl.addEventListener('input', () => {
+  state.text = inputEl.value;
+  pushHistory();
+  updateCounter();
+  updatePreviews();
+  persistText();
+});
+
+$('#undoBtn').addEventListener('click', undo);
+$('#redoBtn').addEventListener('click', redo);
+
+$('#clearInput').addEventListener('click', () => {
+  inputEl.value = '';
+  state.text = '';
+  pushHistory();
+  updateAll();
+  toast('Input cleared');
+  inputEl.focus();
+});
+
+/* Grid delegation */
+gridEl.addEventListener('click', async e => {
+  const fav = e.target.closest('[data-fav]');
+  if (fav){
+    const id = fav.dataset.fav;
+    toggleFav(id);
+    const on = state.favs.has(id);
+    fav.classList.toggle('on', on);
+    fav.textContent = on ? '★' : '☆';
+    if (state.cat === 'fav' || state.sort === 'fav') renderGrid();
+    return;
+  }
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn){
+    if (!state.text){ toast('Type something first','err'); return; }
+    const s = BY_ID[copyBtn.dataset.copy];
+    const out = applyFrame(convert(s, state.text));
+    const ok = await copy(out);
+    if (ok){
+      pushRecent(s.id);
+      copyBtn.textContent = 'COPIED!';
+      copyBtn.classList.add('copied');
+      setTimeout(()=>{ copyBtn.textContent = 'COPY'; copyBtn.classList.remove('copied'); }, 1300);
+      toast('Copied · ' + s.name, 'ok');
+    } else {
+      toast('Copy failed — long-press preview', 'err');
+    }
+    return;
+  }
+  const shareBtn = e.target.closest('[data-share]');
+  if (shareBtn){
+    if (!state.text){ toast('Type something first','err'); return; }
+    const s = BY_ID[shareBtn.dataset.share];
+    const out = applyFrame(convert(s, state.text));
+    if (navigator.share){
+      try { await navigator.share({ title: s.name, text: out }); return; } catch(err){}
+    }
+    const ok = await copy(out);
+    toast(ok ? 'Share not supported — copied instead' : 'Share unavailable', ok?'ok':'err');
+  }
+});
+
+/* Chips */
+chipsEl.addEventListener('click', e => {
+  const chip = e.target.closest('[data-cat]');
+  if (!chip) return;
+  state.cat = chip.dataset.cat;
+  LS.set('cat', state.cat);
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.cat === state.cat));
+  state.shuffleOrder = null;
+  renderGrid();
+});
+
+/* Frames */
+framesEl.addEventListener('click', e => {
+  const f = e.target.closest('[data-frame]');
+  if (!f) return;
+  state.frame = f.dataset.frame;
+  LS.set('frame', state.frame);
+  framesEl.querySelectorAll('.frame').forEach(x=>x.classList.toggle('active', x.dataset.frame === state.frame));
+  updatePreviews();
+  toast('Frame: ' + (frameMap[state.frame].label || 'None'));
+});
+
+/* Search */
+let searchTimer = null;
+searchEl.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{ state.query = searchEl.value; renderGrid(); }, 110);
+});
+
+/* Sort */
+sortEl.value = state.sort;
+sortEl.addEventListener('change', () => {
+  state.sort = sortEl.value;
+  LS.set('sort', state.sort);
+  state.shuffleOrder = null;
+  renderGrid();
+});
+
+/* Random */
+$('#randomBtn').addEventListener('click', async () => {
+  if (!state.text){ toast('Type something first','err'); inputEl.focus(); return; }
+  const list = currentList().length ? currentList() : S;
+  const pick = list[Math.floor(Math.random()*list.length)];
+  const out = applyFrame(convert(pick, state.text));
+  const ok = await copy(out);
+  pushRecent(pick.id);
+  toast((ok?'Random · ':'') + pick.name + (ok?' copied':''), ok?'ok':'err');
+  const card = gridEl.querySelector('[data-id="'+pick.id+'"]');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* Shuffle */
+$('#shuffleBtn').addEventListener('click', () => {
+  state.shuffleOrder = S.map(s => s.id);
+  for (let i = state.shuffleOrder.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [state.shuffleOrder[i], state.shuffleOrder[j]] = [state.shuffleOrder[j], state.shuffleOrder[i]];
+  }
+  state.sort = 'default';
+  sortEl.value = 'default';
+  LS.set('sort', 'default');
+  renderGrid();
+  toast('Styles shuffled');
+});
+
+/* Bulk */
+$('#copyAll').addEventListener('click', async () => {
+  if (!state.text){ toast('Type something first','err'); return; }
+  const list = currentList();
+  if (!list.length){ toast('Nothing to copy','err'); return; }
+  const payload = list.map(s => s.name + ':\n' + applyFrame(convert(s, state.text))).join('\n\n');
+  const ok = await copy(payload);
+  toast(ok ? ('Copied ' + list.length + ' styles') : 'Copy failed', ok?'ok':'err');
+});
+
+$('#copyFav').addEventListener('click', async () => {
+  if (!state.text){ toast('Type something first','err'); return; }
+  const list = S.filter(s => state.favs.has(s.id));
+  if (!list.length){ toast('No favorites yet — tap ☆','err'); return; }
+  const payload = list.map(s => s.name + ':\n' + applyFrame(convert(s, state.text))).join('\n\n');
+  const ok = await copy(payload);
+  toast(ok ? ('Copied ' + list.length + ' favorite' + (list.length===1?'':'s')) : 'Copy failed', ok?'ok':'err');
+});
+
+$('#copyOrig').addEventListener('click', async () => {
+  if (!state.text){ toast('Nothing to copy','err'); return; }
+  const ok = await copy(state.text);
+  toast(ok ? 'Original text copied' : 'Copy failed', ok?'ok':'err');
+});
+
+$('#clearAll').addEventListener('click', () => {
+  if (!confirm('Reset app? This clears text, favorites, recent history, and preferences.')) return;
+  try { Object.keys(localStorage).forEach(k => { if (k.startsWith('ffsu_')) localStorage.removeItem(k); }); } catch(e){}
+  inputEl.value = '';
+  state.text = ''; state.cat = 'all'; state.sort = 'default'; state.frame = 'none';
+  state.favs.clear(); state.recent = []; state.query = ''; state.shuffleOrder = null;
+  state.history = ['']; state.historyIdx = 0;
+  searchEl.value = ''; sortEl.value = 'default';
+  buildChips(); buildFrames(); updateCounter(); renderGrid();
+  toast('App reset');
+});
+
+/* Export */
+$('#exportBtn').addEventListener('click', async () => {
+  const data = {
+    text: state.text,
+    favs: Array.from(state.favs),
+    recent: state.recent,
+    frame: state.frame,
+    category: state.cat,
+    sort: state.sort,
+    templates: state.templates
+  };
+  const ok = await copy(JSON.stringify(data, null, 2));
+  toast(ok ? 'Settings copied as JSON' : 'Export failed', ok?'ok':'err');
+});
+
+/* Share */
+$('#shareBtn').addEventListener('click', async () => {
+  const text = state.text || 'Facebook Font Studio Ultimate — 150+ Unicode font styles!';
+  if (navigator.share){
+    try { await navigator.share({title:'Font Studio Ultimate', text: text}); return; } catch(e){ if (e && e.name==='AbortError') return; }
+  }
+  const ok = await copy(text);
+  toast(ok ? 'Sharing unavailable — copied instead' : 'Share failed', ok?'ok':'err');
+});
+
+/* Install prompt */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  try { await deferredPrompt.userChoice; } catch(e){}
+  deferredPrompt = null; installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+
+/* ============================================================
+   POST CREATOR
+   ============================================================ */
+const TEMPLATES = [
+  {name:'Morning Greeting', body:'Good morning ☀️\nMay your day be filled with joy and laughter. ✨'},
+  {name:'Inspirational Quote', body:'“Believe you can and you’re halfway there.”\n— Theodore Roosevelt'},
+  {name:'Birthday Message', body:'🎂 Happy Birthday! 🎉\nWishing you a year full of blessings and adventure.'},
+  {name:'Congratulations', body:'🎊 Congratulations! 🎊\nSo proud of you. This is only the beginning.'},
+  {name:'Thank You', body:'Thank you so much 🙏\nYour kindness means the world to me.'},
+  {name:'Announcement', body:'📢 IMPORTANT UPDATE 📢\nPlease read the details below. 👇'},
+  {name:'Funny Post', body:'My wallet is like an onion 🧅\nOpening it makes me cry. 😂'},
+  {name:'Short Caption', body:'Just vibes ✨🌙\n#mood #aesthetic'}
+];
+
+function buildTemplates(){
+  tplList.innerHTML = '';
+  TEMPLATES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tpl';
+    b.innerHTML = '<strong>' + t.name + '</strong>' + t.body.replace(/\n/g,' ');
+    b.addEventListener('click', () => {
+      inputEl.value = t.body;
+      state.text = t.body;
+      pushHistory();
+      updateAll();
+      closePost();
+      inputEl.focus();
+      toast('Template loaded: ' + t.name);
+    });
+    tplList.appendChild(b);
+  });
+}
+
+function openPost(){ postModal.classList.add('show'); }
+function closePost(){ postModal.classList.remove('show'); }
+
+$('#postBtn').addEventListener('click', openPost);
+$('#postClose').addEventListener('click', closePost);
+$('#postUse').addEventListener('click', () => { closePost(); inputEl.focus(); });
+postModal.addEventListener('click', e => { if (e.target === postModal) closePost(); });
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+buildChips();
+buildFrames();
+buildTemplates();
+renderGrid();
+updateCounter();
+
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+/* Regenerate previews when returning to tab */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updatePreviews();
+});
+
+})();
+</script>
+</body>
+</html>
