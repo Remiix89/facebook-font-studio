@@ -589,6 +589,11 @@ add('frame-deco','Decorative Frame','effects', t=>FRAME('『 ',' 』')(t));
 add('frame-wave','Wave Frame','effects', t=>FRAME('〰️ ',' 〰️')(t));
 add('frame-moon','Moon Frame','effects', t=>FRAME('☾ ',' ☽')(t));
 
+  /* Drop styles that put combining marks on math letters (tofu on Android) */
+const BROKEN = /[\u{1D400}-\u{1D7FF}]\p{M}/u;
+for (let i = S.length - 1; i >= 0; i--) {
+  if (BROKEN.test(S[i].fn('Abc 123'))) S.splice(i, 1);
+}
 /* ============================================================
    DECORATIVE FRAME LIBRARY (applied on top of any style)
    ============================================================ */
